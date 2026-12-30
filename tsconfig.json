@@ -3,11 +3,12 @@
   "compilerOptions": {
     // File Layout
     "rootDir": "src/",
-    "outDir": "dist",
+    "noEmit": true,
 
     // Environment Settings
     // See also https://aka.ms/tsconfig/module
-    "module": "commonjs",
+    "module": "esnext",
+    "moduleResolution": "bundler",
     "target": "es2020",
     "types": [],
     // For nodejs:
@@ -16,9 +17,7 @@
     // and npm install -D @types/node
 
     // Other Outputs
-    "sourceMap": true,
     "declaration": true,
-    "declarationMap": true,
 
     // Stricter Typechecking Options
     "noUncheckedIndexedAccess": true,

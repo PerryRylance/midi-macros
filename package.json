@@ -3,9 +3,9 @@
   "author": "Perry Rylance",
   "license": "MIT",
   "description": "Collection of functions to assist with composing MIDI from scratch with @perry-rylance/midi",
-  "version": "0.0.4",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
+  "version": "0.0.5",
+  "main": "dist/index.cjs",
+  "types": "dist/index.d.cts",
   "private": false,
   "publishConfig": {
     "access": "public"
@@ -13,7 +13,7 @@
   "scripts": {
     "dev": "vitest",
     "test": "tsc && vitest run",
-    "build": "npm run test",
+    "build": "npm run test && vite build && vite build --mode cjs",
     "prepublishOnly": "npm run build",
     "examples": "npx tsx examples/generate.ts && npx vite --config examples/vite.config.mts"
   },
@@ -31,13 +31,32 @@
   },
   "homepage": "https://github.com/PerryRylance/midi-macros#readme",
   "devDependencies": {
+    "@perry-rylance/midi": "^1.2.2",
     "@types/node": "^22.20.1",
+    "rolldown-plugin-dts": "^0.31.3",
     "spessasynth_lib": "^4.3.14",
     "typescript": "^5.9.3",
-    "vite": "^8.2.2",
+    "vite": "^8.4.6",
     "vitest": "^4.1.10"
   },
-  "dependencies": {
+  "peerDependencies": {
     "@perry-rylance/midi": "^1.2.2"
+  },
+  "module": "dist/index.mjs",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
   }
 }

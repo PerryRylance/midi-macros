@@ -1,5 +1,4 @@
-import { Event, Track } from "@perry-rylance/midi";
-import TrackCollection from "@perry-rylance/midi/dist/TrackCollection";
+import { Event, Track, TrackCollection } from "@perry-rylance/midi";
 
 /**
  * Takes multiple lines of events and turns them into a single line, useful for things like syncopation and claves
