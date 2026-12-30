@@ -33,6 +33,8 @@ Takes a duration in MIDI ticks, a number of parts and a generator function. The 
 
 The generator is called the same as `partition` but also receives the interpolant, which goes from zero to one over the macros duration.
 
+The generator is called once up front with a delta of zero and an interpolant of zero, so the starting value is emitted, then once per part. That's `parts + 1` calls in total, with the index running from `0` to `parts` inclusive.
+
 ### `ramp`
 The same as `interpolate`, but allows you to specify the from and to values, as opposed to the normalized interpolant.
 
