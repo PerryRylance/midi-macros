@@ -9,17 +9,16 @@ import { isCallable, type EventsOrCallable } from "../types";
  */
 const repeat = (count: number, input: EventsOrCallable<[i: number]>): Event[] =>
 {
-    const result = [];
+    const result: Event[] = [];
 
     if(!Number.isInteger(count))
         throw new Error("Fractional repeat count not supported");
 
     for(let i = 0; i < count; i++)
     {
-        if(isCallable(input))
-            result.push(...input(i));
-        else
-            result.push(...input);
+        // NB: Pushed one at a time, push(...events) would pass every event as a call argument, which overflows the call stack on very large inputs
+        for(const event of isCallable(input) ? input(i) : input)
+            result.push(event);
     }
 
     return result;

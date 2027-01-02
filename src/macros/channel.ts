@@ -3,12 +3,7 @@ import { isCallable, type EventsOrCallable } from "../types";
 
 export default function channel(channel: number, input: EventsOrCallable)
 {
-    const result: Event[] = [];
-
-    if(isCallable(input))
-        result.push(...input());
-    else
-        result.push(...input);
+    const result: Event[] = [...(isCallable(input) ? input() : input)];
 
     result.forEach(event => {
         if(!(event instanceof ControlEvent))

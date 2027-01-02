@@ -80,3 +80,17 @@ test("returns an empty array when no lines are supplied", () => {
     expect(parallel([])).toHaveLength(0);
 
 });
+
+test("handles lines too large to pass as call arguments", () => {
+
+    const line = Array.from({ length: 300_000 }, () => new NoteOnEvent().delta(1));
+
+    const actual = parallel([
+        line,
+        [new NoteOnEvent()]
+    ]);
+
+    expect(actual).toHaveLength(300_001);
+    expect(line).toHaveLength(300_000);
+
+});

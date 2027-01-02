@@ -35,7 +35,12 @@ export default function fit(duration: number, input: EventsOrCallable, remainder
     }
 
     const generated = remainder(duration - cumulative);
-    result.push(...(Array.isArray(generated) ? generated : [generated]));
+
+    if(Array.isArray(generated))
+        for(const event of generated)
+            result.push(event);
+    else
+        result.push(generated);
 
     return result;
 }

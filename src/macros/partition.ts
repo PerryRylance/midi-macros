@@ -37,7 +37,8 @@ export default function partition(duration: number, parts: number, generator: Ge
             if(generated.reduce((sum, { delta }) => sum + delta, 0) != delta)
                 throw new UnexpectedSumDeltaError();
 
-            result.push(...generated);
+            for(const event of generated)
+                result.push(event);
         }
         else
         {
